@@ -1,0 +1,438 @@
+/* Reset & Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    /* Color Palette */
+    --bg-dark: #070913;
+    --bg-card: rgba(18, 22, 41, 0.7);
+    --gold: #dfb76c;
+    --gold-glow: rgba(223, 183, 108, 0.4);
+    --red-neon: #ff2a5f;
+    --red-glow: rgba(255, 42, 95, 0.5);
+    --blue-neon: #00d2ff;
+    --blue-glow: rgba(0, 210, 255, 0.5);
+    --green-neon: #00ff87;
+    --green-glow: rgba(0, 255, 135, 0.5);
+    
+    /* Typography */
+    --font-heading: 'Cinzel', serif;
+    --font-body: 'Montserrat', sans-serif;
+    
+    /* Borders */
+    --border-gold: 1px solid rgba(223, 183, 108, 0.25);
+    --border-glow-gold: 0 0 15px rgba(223, 183, 108, 0.15);
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: #ffffff;
+    font-family: var(--font-body);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* Background Ambient Glows */
+.casino-background {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    padding: 2rem 1rem;
+    z-index: 1;
+}
+
+.ambient-glow {
+    position: absolute;
+    width: 50vw;
+    height: 50vw;
+    border-radius: 50%;
+    filter: blur(140px);
+    opacity: 0.12;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.ambient-red {
+    top: -10%;
+    left: -10%;
+    background-color: var(--red-neon);
+}
+
+.ambient-blue {
+    bottom: -10%;
+    right: -10%;
+    background-color: var(--blue-neon);
+}
+
+/* Main Container */
+.game-container {
+    width: 100%;
+    max-width: 600px;
+    background: var(--bg-card);
+    border: var(--border-gold);
+    border-radius: 24px;
+    padding: 3rem 2.5rem;
+    text-align: center;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), var(--border-glow-gold);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Header Styles */
+.game-header {
+    margin-bottom: 2rem;
+}
+
+.casino-badge {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: var(--gold);
+    border: 1px solid var(--gold);
+    padding: 0.35rem 1rem;
+    border-radius: 50px;
+    margin-bottom: 1rem;
+    box-shadow: 0 0 10px rgba(223, 183, 108, 0.2);
+}
+
+.game-title {
+    font-family: var(--font-heading);
+    font-size: 2.5rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+    margin-bottom: 0.5rem;
+    background: linear-gradient(135deg, #ffffff 30%, #dfb76c 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.game-subtitle {
+    font-size: 0.9rem;
+    color: #a0aec0;
+    font-weight: 400;
+}
+
+.game-subtitle .highlight {
+    color: var(--gold);
+    font-weight: 600;
+}
+
+/* Stats Panel */
+.stats-panel {
+    margin-bottom: 2.5rem;
+    display: flex;
+    justify-content: center;
+}
+
+.stat-card {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 16px;
+    padding: 1rem 2.5rem;
+    min-width: 220px;
+    box-shadow: inset 0 0 15px rgba(255, 255, 255, 0.02);
+}
+
+.stat-label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: #718096;
+    margin-bottom: 0.35rem;
+    display: block;
+}
+
+.balance-container {
+    display: flex;
+    justify-content: center;
+    align-items: baseline;
+}
+
+.currency-symbol {
+    font-size: 1.5rem;
+    color: var(--gold);
+    font-weight: 600;
+    margin-right: 2px;
+}
+
+.stat-value {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #ffffff;
+    font-family: var(--font-body);
+    transition: color 0.3s ease, transform 0.3s ease;
+    display: inline-block;
+}
+
+/* Game Board (Destiny Buttons) */
+.game-board {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-bottom: 2.5rem;
+}
+
+.destiny-btn {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    border-radius: 16px;
+    padding: 4px; /* Space for neon borders */
+    outline: none;
+    transition: transform 0.2s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.destiny-btn:active {
+    transform: scale(0.96);
+}
+
+.destiny-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+.btn-inner {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 120px;
+    border-radius: 12px;
+    position: relative;
+    z-index: 2;
+    transition: background 0.3s ease;
+}
+
+.btn-text {
+    font-family: var(--font-heading);
+    font-size: 1.35rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: #ffffff;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+    z-index: 3;
+}
+
+/* Red Button Neon */
+.btn-red {
+    background: linear-gradient(135deg, rgba(255, 42, 95, 0.2), rgba(255, 42, 95, 0.05));
+    border: 1px solid rgba(255, 42, 95, 0.4);
+    box-shadow: 0 4px 15px rgba(255, 42, 95, 0.15), inset 0 0 15px rgba(255, 42, 95, 0.1);
+}
+
+.btn-red .btn-inner {
+    background: rgba(255, 42, 95, 0.1);
+}
+
+.btn-red:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 25px var(--red-glow), 0 0 10px rgba(255, 42, 95, 0.3), inset 0 0 20px rgba(255, 42, 95, 0.2);
+    border-color: var(--red-neon);
+}
+
+.btn-red:hover .btn-inner {
+    background: rgba(255, 42, 95, 0.25);
+}
+
+/* Blue Button Neon */
+.btn-blue {
+    background: linear-gradient(135deg, rgba(0, 210, 255, 0.2), rgba(0, 210, 255, 0.05));
+    border: 1px solid rgba(0, 210, 255, 0.4);
+    box-shadow: 0 4px 15px rgba(0, 210, 255, 0.15), inset 0 0 15px rgba(0, 210, 255, 0.1);
+}
+
+.btn-blue .btn-inner {
+    background: rgba(0, 210, 255, 0.1);
+}
+
+.btn-blue:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 25px var(--blue-glow), 0 0 10px rgba(0, 210, 255, 0.3), inset 0 0 20px rgba(0, 210, 255, 0.2);
+    border-color: var(--blue-neon);
+}
+
+.btn-blue:hover .btn-inner {
+    background: rgba(0, 210, 255, 0.25);
+}
+
+/* Result Panel Style */
+.result-panel {
+    transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    margin-top: 1rem;
+    overflow: hidden;
+}
+
+.result-panel.hidden {
+    display: none;
+    opacity: 0;
+    transform: translateY(20px);
+}
+
+.result-card {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 18px;
+    padding: 2rem;
+    box-shadow: inset 0 0 25px rgba(255, 255, 255, 0.01);
+    animation: slideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.result-status {
+    font-family: var(--font-heading);
+    font-size: 2rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 0.5rem;
+}
+
+.status-win {
+    color: var(--green-neon);
+    text-shadow: 0 0 15px var(--green-glow);
+}
+
+.status-lose {
+    color: var(--red-neon);
+    text-shadow: 0 0 15px var(--red-glow);
+}
+
+.result-message {
+    font-size: 1.1rem;
+    color: #e2e8f0;
+    margin-bottom: 0.75rem;
+}
+
+.result-change {
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+}
+
+.change-win {
+    color: var(--green-neon);
+}
+
+.change-lose {
+    color: var(--red-neon);
+}
+
+/* Action Buttons (Gold Style) */
+.action-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    align-items: center;
+}
+
+.action-btn {
+    background: linear-gradient(135deg, rgba(223, 183, 108, 0.2), rgba(223, 183, 108, 0.05));
+    border: 1px solid rgba(223, 183, 108, 0.4);
+    color: #ffffff;
+    cursor: pointer;
+    border-radius: 12px;
+    padding: 0.85rem 2rem;
+    width: 100%;
+    max-width: 280px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    transition: all 0.3s ease;
+    outline: none;
+}
+
+.action-btn:hover {
+    background: linear-gradient(135deg, rgba(223, 183, 108, 0.35), rgba(223, 183, 108, 0.1));
+    border-color: var(--gold);
+    box-shadow: 0 5px 15px var(--gold-glow);
+    transform: translateY(-2px);
+}
+
+.action-btn:active {
+    transform: translateY(0);
+}
+
+.action-btn.hidden {
+    display: none;
+}
+
+/* Animation utilities */
+.pulse-balance-up {
+    animation: balanceUpGlow 0.6s ease;
+}
+
+.pulse-balance-down {
+    animation: balanceDownGlow 0.6s ease;
+}
+
+@keyframes balanceUpGlow {
+    0% { color: #ffffff; transform: scale(1); }
+    30% { color: var(--green-neon); transform: scale(1.15); text-shadow: 0 0 10px var(--green-glow); }
+    100% { color: #ffffff; transform: scale(1); }
+}
+
+@keyframes balanceDownGlow {
+    0% { color: #ffffff; transform: scale(1); }
+    30% { color: var(--red-neon); transform: scale(1.15); text-shadow: 0 0 10px var(--red-glow); }
+    100% { color: #ffffff; transform: scale(1); }
+}
+
+/* Footer */
+.game-footer {
+    text-align: center;
+    font-size: 0.7rem;
+    color: #4a5568;
+    margin-top: 2rem;
+    letter-spacing: 1px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 480px) {
+    .game-container {
+        padding: 2rem 1.5rem;
+    }
+    
+    .game-title {
+        font-size: 2rem;
+    }
+    
+    .game-board {
+        gap: 1rem;
+    }
+    
+    .btn-inner {
+        height: 100px;
+    }
+    
+    .btn-text {
+        font-size: 1.15rem;
+    }
+}

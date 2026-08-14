@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elige tu destino | Casino Royale</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="casino-background">
+        <!-- Floating neon lights for ambient aesthetics -->
+        <div class="ambient-glow ambient-red"></div>
+        <div class="ambient-glow ambient-blue"></div>
+        
+        <main class="game-container">
+            <header class="game-header">
+                <div class="casino-badge">Casino Royale</div>
+                <h1 class="game-title">Elige tu destino</h1>
+                <p class="game-subtitle">Elige un botón y prueba tu suerte. Apuesta: <span class="highlight">10 créditos</span></p>
+            </header>
+
+            <section class="stats-panel">
+                <div class="stat-card">
+                    <span class="stat-label">Tu Saldo</span>
+                    <div class="balance-container">
+                        <span class="currency-symbol">$</span>
+                        <span id="balance-value" class="stat-value">2000</span>
+                    </div>
+                </div>
+            </section>
+
+            <section class="game-board">
+                <!-- Red Destiny Button -->
+                <button id="btn-red" class="destiny-btn btn-red" aria-label="Elegir Rojo">
+                    <span class="btn-inner">
+                        <span class="btn-text">ROJO</span>
+                        <span class="btn-glow-effect"></span>
+                    </span>
+                </button>
+
+                <!-- Blue Destiny Button -->
+                <button id="btn-blue" class="destiny-btn btn-blue" aria-label="Elegir Azul">
+                    <span class="btn-inner">
+                        <span class="btn-text">AZUL</span>
+                        <span class="btn-glow-effect"></span>
+                    </span>
+                </button>
+            </section>
+
+            <!-- Result Overlay / Message box -->
+            <section id="result-panel" class="result-panel hidden">
+                <div class="result-card">
+                    <div id="result-status" class="result-status"></div>
+                    <div id="result-message" class="result-message"></div>
+                    <div id="result-change" class="result-change"></div>
+                    
+                    <div class="action-buttons">
+                        <button id="btn-play-again" class="action-btn btn-gold">
+                            <span>Volver a jugar</span>
+                        </button>
+                        <button id="btn-restart-game" class="action-btn btn-gold hidden">
+                            <span>Restaurar Saldo ($2000)</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="game-footer">
+            <p>Juego de simulación. Juega con responsabilidad. +18</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
